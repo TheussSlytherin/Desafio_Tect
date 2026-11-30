@@ -1,0 +1,36 @@
+package com.tact.desafio_api.model;
+
+import jakarta.persistence.*;
+import lombok.Data;
+import java.math.BigDecimal;
+
+@Entity
+@Table(name = "indicadores_educacionais", uniqueConstraints = {
+        @UniqueConstraint(columnNames = {"ano", "sigla_uf", "nome_municipio", "rede"})
+})
+@Data
+public class IndicadoresEducacionais {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private Integer ano;
+
+    @Column(name = "sigla_uf", length = 2)
+    private String siglaUf;
+
+    @Column(name = "nome_municipio")
+    private String nomeMunicipio;
+
+    private String rede;
+
+    @Column(name = "anos_iniciais_ideb")
+    private BigDecimal anosIniciaisIdeb;
+
+    @Column(name = "taxa_aprovacao")
+    private BigDecimal taxaAprovacao;
+
+    @Column(name = "taxa_abandono")
+    private BigDecimal taxaAbandono;
+}
