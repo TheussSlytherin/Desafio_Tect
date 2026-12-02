@@ -1,5 +1,5 @@
-CREATE DATABASE IF NOT EXISTS db_tact_educacao;
-USE db_tact_educacao;
+CREATE DATABASE IF NOT EXISTS desafio_db;
+USE desafio_db;
 
 CREATE TABLE IF NOT EXISTS indicadores_educacionais (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -9,5 +9,9 @@ CREATE TABLE IF NOT EXISTS indicadores_educacionais (
     rede VARCHAR(20) NOT NULL,
     anos_iniciais_ideb DECIMAL(4,2),
     taxa_aprovacao DECIMAL(5,2),
-    taxa_abandono DECIMAL(5,2)
+    taxa_abandono DECIMAL(5,2),
+    numero_matriculas BIGINT
 );
+
+ALTER TABLE indicadores_educacionais
+    ADD COLUMN IF NOT EXISTS numero_matriculas BIGINT;
